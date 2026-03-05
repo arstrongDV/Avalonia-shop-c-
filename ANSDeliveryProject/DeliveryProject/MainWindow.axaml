@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DeliveryProject"
+        x:Class="DeliveryProject.MainWindow"
+        x:DataType="local:MainWindow"
+        Title="Delivery Project"
+        Width="600"
+        Height="300"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="15"
+          ColumnDefinitions="2*,*"
+          RowDefinitions="Auto,Auto">
+
+        <!-- LEFT SIDE -->
+        <StackPanel Grid.Column="0" Spacing="10">
+
+            <TextBlock Text="Add item"
+                       FontSize="16"
+                       FontWeight="Bold"/>
+
+            <ComboBox x:Name="Box">
+                <ComboBoxItem Content="Fridge"/>
+                <ComboBoxItem Content="Laptop"/>
+                <ComboBoxItem Content="Sofa"/>
+                <ComboBoxItem Content="Elephant"/>
+                <ComboBoxItem Content="Apples (1kg)"/>
+                <ComboBoxItem Content="Lighter"/>
+            </ComboBox>
+
+            <Button Content="Add to list" Click="AddToListClick"/>
+
+            <!-- Use ItemsSource for binding ObservableCollection -->
+            <ListBox x:Name="ItemsList" ItemsSource="{Binding Items}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock Text="{Binding Name}" Width="100"/>
+                            <TextBlock Text="{Binding WeightKg, StringFormat='{}{0} kg'}" Width="70"/>
+                            <TextBlock Text="{Binding Price, StringFormat='{}{0} zł'}" Width="70"/>
+                            <Button Content="Delete" Click="DeleteItemClick"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
+
+        <!-- RIGHT SIDE -->
+        <StackPanel Grid.Column="1" Spacing="10" Margin="20,0,0,0">
+            <TextBlock Text="Summary"
+                       FontSize="16"
+                       FontWeight="Bold"/>
+            <TextBlock x:Name="TotalCountText" Text="Items: 0"/>
+            <TextBlock x:Name="TotalWeightText" Text="Weight: 0 kg"/>
+            <TextBlock x:Name="PriceText" Text="Price: 0 kg"/>
+            <TextBlock x:Name="TotalDeliveryPriceText" Text="Delivery: 0 kg"/>
+        </StackPanel>
+
+        <!-- BOTTOM -->
+        <TextBlock Grid.Row="1"
+                   Grid.ColumnSpan="2"
+                   Margin="0,15,0,0"
+                   x:Name="TotalPriceText"
+                   Text="Total delivery price: 0 zł"
+                   HorizontalAlignment="Center"
+                   FontWeight="Bold"/>
+    </Grid>
+</Window>

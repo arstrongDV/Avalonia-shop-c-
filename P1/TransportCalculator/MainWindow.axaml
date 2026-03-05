@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TransportCalculator.MainWindow"
+        Title="TransportCalculator"
+        Width="700" Height="200"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        >
+
+    <Window.Styles>
+        <StyleInclude Source="/mainWindowStyles.axaml" />
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto" Classes="Wrraper">
+
+        <!-- Top menu -->
+        <StackPanel Grid.Row="0">
+            <Menu>
+                <MenuItem Header="_Clear" Click="ButtonClear_OnClick" />
+                <MenuItem Header="_Save" Click="ButtonSave_OnClick" />
+            </Menu>
+        </StackPanel>
+
+        <!-- Main content -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,2*">
+
+            <!-- Left panel -->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Item 1" />
+                <TextBlock Text="Item 2" />
+                <TextBlock Text="Item 3" />
+                <TextBlock Text="Item 4" />
+                <TextBlock Text="Item 5" />
+                <TextBlock Text="Item 6" />
+            </StackPanel>
+
+            <!-- Right panel -->
+            <StackPanel Grid.Column="1" Spacing="10">
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Label Classes="Input" Content="First name"/>
+                    <TextBox 
+                        Classes="Input" 
+                        Width="200" 
+                        x:Name="InputFirstName" 
+                    />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Label Classes="Input" Content="Last name"/>
+                    <TextBox 
+                        Classes="Input" 
+                        Width="200" 
+                        x:Name="InputLasttName" 
+                    />
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Button 
+                        Content="_Clear" 
+                        Classes="Clear" 
+                        x:Name="ButtonClear" 
+                        Click="ButtonClear_OnClick"
+                    />
+                    <Button 
+                        Content="_Save" 
+                        Classes="Save" 
+                        x:Name="ButtonSave" 
+                        Click="ButtonSave_OnClick"
+                    />
+                </StackPanel>
+
+            </StackPanel>
+        </Grid>
+
+        <!-- Bottom bar -->
+        <StackPanel Grid.Row="2">
+            <TextBlock x:Name="StatusText" />
+        </StackPanel>
+
+    </Grid>
+</Window>
